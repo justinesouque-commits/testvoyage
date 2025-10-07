@@ -1,0 +1,90 @@
+<html>
+<head>
+  <title>Visualisation des mots (Couleurs Corail)</title>
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+<h1>Graphiques interactifs</h1>
+
+<h2>Diagramme en barres</h2>
+<div id="bar"></div>
+<script>
+var bar_values = [8, 5, 866, 2342, 12360, 2, 20, 560, 0, 0, 2, 55];
+var bar_labels = [
+  "Ontario (8 Mots)",
+  "Manitoba (5 Mots)",
+  "Acadie",
+  "Canada",
+  "Québec",
+  "Ontario + Manitoba",
+  "Canada + Acadie",
+  "Canada + Québec",
+  "Canada + Ontario",
+  "Canada + Manitoba",
+  "Canada + Acadie + Québec",
+  "Acadie + Québec"
+];
+
+var bar_data = [{
+  x: bar_labels,
+  y: bar_values,
+  type: 'bar',
+  text: bar_values.map(String), // texte unique par barre
+  textposition: 'outside',
+  hovertemplate: "%{y}<extra></extra>", // valeur unique au survol
+  marker: {color: [
+    "#FF7F50","#FF6347","#FF8C69","#FF4500","#FF6F61",
+    "#FFA07A","#FFB347","#FF9966","#FF7256","#FF8243","#FF5C33","#FF7050"
+  ]}
+}];
+
+var bar_layout = {
+  title: "Comparaison des ensembles de mots et intersections",
+  yaxis: {title: "Nombre de mots", tickformat: "d"},
+  xaxis: {tickangle: -30}, // angle pour que les labels longs ne se chevauchent pas
+  margin: {b: 150}, // espace pour les labels longs
+  autosize: true
+};
+
+Plotly.newPlot('bar', bar_data, bar_layout, {responsive: true});
+</script>
+
+<h2>Heatmap des ensembles et intersections</h2>
+<div id="heatmap"></div>
+<script>
+var heatmap_values = [
+  [8, 2, 0, 0, 0],
+  [2, 5, 0, 0, 0],
+  [0, 0, 866, 20, 55],
+  [0, 0, 20, 2342, 560],
+  [0, 0, 55, 560, 12360]
+];
+
+var heatmap_data = [{
+  z: heatmap_values,
+  x: ["Ontario","Manitoba","Acadie","Canada","Québec"],
+  y: ["Ontario","Manitoba","Acadie","Canada","Québec"],
+  type: 'heatmap',
+  colorscale: [
+    [0, "#FFE5D9"],
+    [0.25, "#FFB5A7"],
+    [0.5, "#FF7F50"],
+    [0.75, "#FF6347"],
+    [1, "#FF4500"]
+  ],
+  text: heatmap_values.map(row => row.map(String)), // texte unique
+  texttemplate: "%{text}",
+  hovertemplate: "%{z}<extra></extra>",
+  showscale: true
+}];
+
+var heatmap_layout = {
+  title: "Heatmap des ensembles et intersections",
+  autosize: true
+};
+
+Plotly.newPlot('heatmap', heatmap_data, heatmap_layout, {responsive: true});
+</script>
+
+</body>
+</html>
